@@ -1,0 +1,12 @@
+av==17.1.0
+mediapipe==0.10.20
+numpy>=1.26,<2
+onnxruntime>=1.20,<2
+opencv-contrib-python==4.11.0.86
+Pillow>=11.1,<13
+pillow-heif==0.22.0
+faster-whisper==1.2.1
+ctranslate2==4.8.3
+huggingface-hub==0.36.0
+tokenizers==0.22.1
+piper-tts==1.4.2
