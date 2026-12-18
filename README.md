@@ -12,7 +12,7 @@ The example shows the face and text detectors and English speech replacement. Th
 
 ## Run on Windows
 
-1. Get the Windows package from the [latest release](https://github.com/sadraberangi/redaction-studio/releases/latest). For a split download, save all four `.zip.00*` parts and `Join-Windows-Package.cmd` in the same folder, then run the script to assemble and verify the ZIP. Extract the ZIP.
+1. Download `Redaction-Studio-Windows-v2.zip` from the [latest release](https://github.com/sadraberangi/redaction-studio/releases/latest) and extract it.
 2. Install 64-bit Python 3.10–3.12. Add FFmpeg to `PATH` for speech replacement or original audio export.
 3. Run `Start-Windows.cmd`. First launch installs Python dependencies. The release includes the model files, and media processing runs locally.
 
