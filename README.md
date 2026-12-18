@@ -22,9 +22,10 @@ Under **Video audio**, choose **Replace speech**, **Mute all audio**, or **Keep 
 
 ## Run from source
 
-Copy the `models/` folder from the Windows release into the repository root, then install the dependencies and launch the app.
+Run the model setup once to download and verify the models from their publishers, or copy the `models/` folder from the Windows package into the repository root.
 
 ```powershell
+python setup-models.py
 python -m pip install -r requirements.txt
 python app.py
 ```
