@@ -1,0 +1,36 @@
+name: Package Windows release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified models
+        run: python3 setup-models.py
+      - name: Include upstream notices
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE -o models/Face-LICENSE.txt
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/license_plate_detection_yunet/LICENSE -o models/Plate-LICENSE.txt
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/RapidAI/RapidOCR/main/LICENSE -o models/RapidOCR-LICENSE.txt
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE -o models/MediaPipe-LICENSE.txt
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/openai/whisper/main/LICENSE -o models/speech/whisper-base/LICENSE.txt
+          curl -fsSL --retry 3 https://huggingface.co/alifthi/persian-TTS/resolve/6187d7638c4f22ec8b1ab79a07f7f369ffd94661/README.md -o models/speech/fa/MODEL_CARD.md
+          curl -fsSL --retry 3 https://huggingface.co/rhasspy/piper-voices/raw/58a8b9408e89ae616f72cdef2df05ebce43aa58d/en/en_US/ljspeech/medium/MODEL_CARD -o models/speech/en/MODEL_CARD
+      - name: Create archive
+        run: |
+          mkdir Redaction-Studio
+          cp app.py detectors.py media.py speech.py requirements.txt Start-Windows.cmd Redaction-Studio/
+          cp docs/README.fa.md Redaction-Studio/README.md
+          mv models Redaction-Studio/
+          zip -qr Redaction-Studio-Windows-v2.zip Redaction-Studio
+          unzip -tq Redaction-Studio-Windows-v2.zip
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v2.0.0 Redaction-Studio-Windows-v2.zip
